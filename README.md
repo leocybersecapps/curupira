@@ -19,10 +19,11 @@ Early alpha. Roadmap below.
 | Capability | Status |
 |---|---|
 | Greenbone GVM XML report ingestion | ✅ |
+| Trivy JSON report ingestion (containers, SBOMs, filesystems) | ✅ |
 | CISA KEV correlation (with local cache) | ✅ |
 | FIRST EPSS correlation | ✅ |
 | Deterministic scoring with explainable rationale | ✅ |
-| Trivy / Grype / Nuclei / Nessus / Qualys adapters | 🚧 planned |
+| Grype / Nuclei / Nessus / Qualys adapters | 🚧 planned |
 | Optional LLM layer (BYOM: Ollama, Gemini, OpenAI…) for narrative | 🚧 planned |
 | OSV / GHSA / ExploitDB enrichment | 🚧 planned |
 | Reachability analysis | 🔮 future |
@@ -48,11 +49,17 @@ pip install -e ".[dev]"
 # Prioritize a Greenbone GVM XML export
 curupira prioritize --input report.xml --source greenbone
 
+# Prioritize a Trivy JSON report (containers, SBOMs, filesystems)
+curupira prioritize --input trivy.json --source trivy
+
 # Pipe JSON to other tools
 curupira prioritize --input report.xml --source greenbone --format json > prioritized.json
 
 # Show all findings, not just the top 25
 curupira prioritize --input report.xml --top 0
+
+# Fully offline — skip the KEV/EPSS lookups
+curupira prioritize --input report.xml --no-enrich
 ```
 
 The first run downloads and caches CISA KEV (~1 MB) and queries FIRST EPSS for the CVEs in your report. Cache lives in `~/.curupira/cache/` and is reused for 24 hours.
