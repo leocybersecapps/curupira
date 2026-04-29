@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<get_reports_response status="200" status_text="OK">
+  <report id="report-outer">
+    <report id="report-inner">
+      <results count="3">
+        <result id="result-1">
+          <name>Apache Log4j 2 Remote Code Execution (Log4Shell)</name>
+          <host>10.0.0.5<hostname>web-prod-01</hostname></host>
+          <port>443/tcp</port>
+          <nvt oid="1.3.6.1.4.1.25623.1.0.150000">
+            <type>nvt</type>
+            <name>Apache Log4j 2 Remote Code Execution (Log4Shell)</name>
+            <family>Web Servers</family>
+            <cvss_base>10.0</cvss_base>
+            <refs>
+              <ref type="cve" id="CVE-2021-44228"/>
+              <ref type="url" id="https://logging.apache.org/log4j/2.x/security.html"/>
+            </refs>
+          </nvt>
+          <threat>High</threat>
+          <severity>10.0</severity>
+          <description>The remote host is running a vulnerable version of Apache Log4j.</description>
+        </result>
+        <result id="result-2">
+          <name>SSH Weak Encryption Algorithms Supported</name>
+          <host>10.0.0.10</host>
+          <port>22/tcp</port>
+          <nvt oid="1.3.6.1.4.1.25623.1.0.105611">
+            <type>nvt</type>
+            <name>SSH Weak Encryption Algorithms Supported</name>
+            <family>SSH</family>
+            <cvss_base>5.3</cvss_base>
+            <refs></refs>
+          </nvt>
+          <threat>Medium</threat>
+          <severity>5.3</severity>
+          <description>The SSH server supports weak encryption algorithms.</description>
+        </result>
+        <result id="result-3">
+          <name>OpenSSL Heartbleed</name>
+          <host>10.0.0.20<hostname>db-01</hostname></host>
+          <port>443/tcp</port>
+          <nvt oid="1.3.6.1.4.1.25623.1.0.105019">
+            <type>nvt</type>
+            <name>OpenSSL Heartbleed Information Disclosure</name>
+            <family>SSL and TLS</family>
+            <cvss_base>7.5</cvss_base>
+            <refs>
+              <ref type="cve" id="CVE-2014-0160"/>
+            </refs>
+          </nvt>
+          <threat>High</threat>
+          <severity>7.5</severity>
+          <description>The remote host is affected by the Heartbleed vulnerability.</description>
+        </result>
+      </results>
+    </report>
+  </report>
+</get_reports_response>
