@@ -24,7 +24,8 @@ Early alpha. Roadmap below.
 | FIRST EPSS correlation | ✅ |
 | Deterministic scoring with explainable rationale | ✅ |
 | Grype / Nuclei / Nessus / Qualys adapters | 🚧 planned |
-| Optional LLM layer (BYOM: Ollama, Gemini, OpenAI…) for narrative | 🚧 planned |
+| Optional LLM layer (BYOM) — Ollama provider | ✅ |
+| Additional LLM providers (Gemini, OpenAI, Groq, OpenRouter) | 🚧 planned |
 | OSV / GHSA / ExploitDB enrichment | 🚧 planned |
 | Reachability analysis | 🔮 future |
 | Patch-fix validation | 🔮 future |
@@ -61,6 +62,28 @@ curupira prioritize --input report.xml --top 0
 # Fully offline — skip the KEV/EPSS lookups
 curupira prioritize --input report.xml --no-enrich
 ```
+
+### LLM-generated narratives (BYOM, opt-in)
+
+The deterministic core does the prioritization. The LLM layer is optional and only adds a short natural-language explanation per finding — it never changes scoring.
+
+```bash
+# Default: local Ollama at http://localhost:11434 with llama3.1:8b
+curupira prioritize --input report.xml --explain
+
+# Pick a different local model
+curupira prioritize --input report.xml --explain --llm-model qwen2.5:14b
+
+# Point at a remote Ollama
+curupira prioritize --input report.xml --explain --llm-url http://gpu-host:11434
+
+# Limit cost/time: only narrate the top 5 findings (default 10)
+curupira prioritize --input report.xml --explain --explain-top 5
+```
+
+Provider config can also come from environment variables: `CURUPIRA_LLM_PROVIDER`, `CURUPIRA_LLM_MODEL`, `CURUPIRA_OLLAMA_URL`. CLI flags take precedence.
+
+If Ollama is unreachable Curupira logs a warning and continues without narratives — the prioritized output is unaffected.
 
 The first run downloads and caches CISA KEV (~1 MB) and queries FIRST EPSS for the CVEs in your report. Cache lives in `~/.curupira/cache/` and is reused for 24 hours.
 

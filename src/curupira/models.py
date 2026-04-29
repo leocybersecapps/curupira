@@ -33,3 +33,4 @@ class PrioritizedFinding:
     score: float
     priority: str
     rationale: tuple[str, ...]
+    narrative: str | None = None
